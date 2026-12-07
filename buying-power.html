@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buying Power: Rates, Payments and Leverage in La Quinta and Palm Desert</title>
+<title>Buying Power: Rates, Payments and Negotiating Room in the Coachella Valley</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -81,6 +81,13 @@ details.more summary{cursor:pointer;font-size:13px;color:var(--c0);font-weight:5
 .cta{color:var(--c0);font-weight:600;text-decoration:none}
 details.how summary{cursor:pointer;font-weight:500}
 dl{margin:12px 0 0}dt{font-weight:500;margin-top:8px}dd{margin:2px 0 0;color:var(--muted)}
+.range{font-size:13px;color:var(--c0);font-weight:600;margin-top:6px}
+.start{font-size:12px;color:var(--muted);margin-top:6px}
+.picker{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.cmp2 tbody tr{cursor:pointer}
+.cmp2 tbody tr:hover td{background:var(--bg)}
+.mine{display:inline-block;font-size:11px;font-weight:600;color:var(--c0);border:1px solid var(--c0);border-radius:999px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.mls{font-size:11px}
 footer{border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 footer strong{color:var(--fg);font-weight:600}
 </style>
@@ -97,21 +104,22 @@ footer strong{color:var(--fg);font-weight:600}
 
   <section id="calculator">
     <h2>Your monthly payment</h2>
-    <p class="sub">Move the price and down payment to fit your search. The rate starts at this week's national average. Your own rate depends on your credit, loan type and lender. Every number here is an estimated average, not your final cost.</p>
+    <p class="sub" id="calc-sub">Move the price and down payment to fit your search. The rate starts at this week's national average. Your own rate depends on your credit, loan type and lender. Every number here is an estimated average, not your final cost.</p>
     <div class="calc">
       <div class="card">
         <div class="field">
           <div class="flabel"><span>Home price</span><b id="v-price">—</b></div>
-          <input type="range" id="price" min="200000" max="3000000" step="5000" aria-label="Home price">
+          <input type="range" id="price" min="200000" max="3000000" step="1000" aria-label="Home price">
+          <div class="range" id="range" hidden></div>
+          <div class="start" id="start"></div>
         </div>
         <div class="field">
           <div class="flabel"><span>Down payment</span><b id="v-down">—</b></div>
           <div class="seg" id="downs" role="group" aria-label="Down payment percent"></div>
         </div>
         <div class="field">
-          <div class="flabel"><span>City and home type</span></div>
-          <div class="seg" id="cities" role="group" aria-label="City"><button data-v="la-quinta">La Quinta</button><button data-v="palm-desert">Palm Desert</button></div>
-          <div class="seg" id="types" role="group" aria-label="Home type" style="margin-top:6px"><button data-v="home">Single family</button><button data-v="condo">Condo</button></div>
+          <div class="flabel"><span>Home type</span></div>
+          <div class="seg types" role="group" aria-label="Home type"><button data-v="home">Single family</button><button data-v="condo">Condo</button></div>
         </div>
         <div class="row2 field">
           <div><div class="flabel"><span>Interest rate</span></div><div class="num"><input id="rate" type="number" step="0.01" min="1" max="15" inputmode="decimal" aria-label="Interest rate"><span>%</span></div></div>
@@ -153,7 +161,12 @@ footer strong{color:var(--fg);font-weight:600}
   </section>
 
   <section id="leverage">
-    <h2>How much room you have to negotiate</h2>
+    <h2>How much room you have to negotiate, city by city</h2>
+    <p class="sub">Buyers often start with one city and find the better deal one exit over. Compare every city below. If one catches your eye, tell me and I will add it to your search.</p>
+    <div class="picker">
+      <div class="seg" id="lev-cities" role="group" aria-label="City"></div>
+      <div class="seg types" role="group" aria-label="Home type"><button data-v="home">Single family</button><button data-v="condo">Condo</button></div>
+    </div>
     <p class="sub" id="lev-sub">—</p>
     <div class="lev" id="lev"></div>
     <div class="card gauge">
@@ -163,13 +176,14 @@ footer strong{color:var(--fg);font-weight:600}
       <p class="read" id="read">—</p>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="tl" id="both-label">La Quinta and Palm Desert side by side</div>
+      <div class="tl" id="both-label">Every city side by side</div>
+      <p class="tsub" style="margin:2px 0 6px">Sorted with the most buyer leverage at the top. Tap a row to see that city.</p>
       <div class="scroll"><table class="cmp2" id="both"></table></div>
     </div>
   </section>
 
   <section class="note">
-    <p><b>When we find the home you want to make an offer on,</b> I will look up its actual property tax bill, any Mello Roos or special assessments, and the HOA dues. That gives you a much closer estimate of your monthly payment and your cash to close before you sign anything.</p>
+    <p><b>When you find the home you want to make an offer on,</b> I will look up its actual property tax bill, any Mello Roos or special assessments, and the HOA dues. That gives you a much closer estimate of your monthly payment and your cash to close before you sign anything.</p>
     <p>Questions in the meantime? <a class="cta" href="tel:+17604648138">Call or text 760-464-8138</a> · <a class="cta" href="mailto:Laura@drepcv.com">Laura@drepcv.com</a></p>
   </section>
 
@@ -178,12 +192,13 @@ footer strong{color:var(--fg);font-weight:600}
       <summary>How these numbers work</summary>
       <dl>
         <dt>Interest rate</dt><dd>Freddie Mac's Primary Mortgage Market Survey, published each Thursday. It is the national average for a 30 year fixed loan with 20% down and strong credit. Jumbo loans, FHA, VA and lower credit scores can price differently.</dd>
+        <dt>Starting price</dt><dd id="start-note">—</dd>
         <dt>Principal and interest</dt><dd>A standard 30 year fixed payment on the price minus your down payment.</dd>
         <dt>Mortgage insurance</dt><dd>With less than 20% down, most loans add mortgage insurance. I estimate it at 0.5% of the loan a year. Yours could be higher or lower.</dd>
         <dt>Property tax and insurance</dt><dd>Tax starts at 1.25% of the price a year. Insurance starts at 0.35% of the price a year. Both are estimates you can change above.</dd>
         <dt>Escrow and closing costs</dt><dd>I estimate them at 6% of the price when you use a loan and 3% when you pay cash. That covers lender fees, escrow, title, prepaid taxes and insurance, and similar costs. Your lender and escrow officer give you the real figures.</dd>
         <dt>Long run average</dt><dd id="lr-note">—</dd>
-        <dt>Negotiating room</dt><dd>Altos Research weekly reports for listings on the market now. Price cuts are the share of current listings that have reduced their price. Days on market is the median for current listings. The Market Action Index runs from buyer's advantage below 30 to seller's advantage above 30.</dd>
+        <dt>Negotiating room</dt><dd>Altos Research weekly reports for listings on the market now. Price cuts are the share of current listings that have reduced their price. Days on market is the median for current listings. The Market Action Index runs from buyer's advantage below 30 to seller's advantage above 30. The all cities view adds up the listings in every city shown and weights price cuts and the index by each city's number of listings.</dd>
       </dl>
     </details>
   </section>
@@ -191,55 +206,69 @@ footer strong{color:var(--fg);font-weight:600}
   <footer>
     <span>Every number on this page is an estimated average for planning. Your actual costs will be set by your lender, escrow, the tax bill and the insurance quote on the home you choose. This is not a loan offer or a guarantee of terms. I am not a lender. Get a written quote from a licensed lender before you make an offer.</span>
     <span id="foot-dates">—</span>
+    <span class="mls" id="mls-notice"></span>
     <span><strong>Laura Lake | DRE #01455311 | Brokered by LPT Realty</strong> · 73725 El Paseo, Ste 21B, Palm Desert, CA 92260 · Equal Housing Opportunity</span>
   </footer>
 </div>
 <div class="tip" id="tip"></div>
 
 <script>
-const DATA = {"as_of":"2026-11-30","rates":[{"week":"2025-11-13","rate_30yr":"6.24"},{"week":"2026-03-05","rate_30yr":"6.0"},{"week":"2026-03-19","rate_30yr":"6.22"},{"week":"2026-04-30","rate_30yr":"6.3"},{"week":"2026-05-07","rate_30yr":"6.37"},{"week":"2026-06-18","rate_30yr":"6.47"},{"week":"2026-06-25","rate_30yr":"6.49"},{"week":"2026-07-16","rate_30yr":"6.55"},{"week":"2026-09-03","rate_30yr":"6.71"},{"week":"2026-10-22","rate_30yr":"7.32"},{"week":"2026-10-29","rate_30yr":"7.24"},{"week":"2026-11-05","rate_30yr":"7.18"},{"week":"2026-11-12","rate_30yr":"7.11"},{"week":"2026-11-19","rate_30yr":"7.28"},{"week":"2026-11-25","rate_30yr":"7.21"}],"altos":[{"city":"La Quinta","home_type":"Single family","report_date":"2026-11-30","median_list_price":"998000","median_new_listing_price":"1642000","price_per_sqft":"428","market_action_index":"28","market_action_index_last_month":"29","market_label":"Slight Buyer's Advantage","inventory":"373","avg_days_on_market":"113","median_days_on_market":"56","pct_price_decreased":"28","pct_price_increased":"1","pct_relisted":"16"},{"city":"Palm Desert","home_type":"Single family","report_date":"2026-11-30","median_list_price":"749000","median_new_listing_price":"699000","price_per_sqft":"352","market_action_index":"30","market_action_index_last_month":"32","market_label":"Slight Seller's Advantage","inventory":"370","avg_days_on_market":"115","median_days_on_market":"56","pct_price_decreased":"31","pct_price_increased":"1","pct_relisted":"15"},{"city":"La Quinta","home_type":"Condo","report_date":"2026-11-30","median_list_price":"696500","median_new_listing_price":"812000","price_per_sqft":"375","market_action_index":"28","market_action_index_last_month":"29","market_label":"Slight Buyer's Advantage","inventory":"96","avg_days_on_market":"116","median_days_on_market":"67","pct_price_decreased":"28","pct_price_increased":"0","pct_relisted":"18"},{"city":"Palm Desert","home_type":"Condo","report_date":"2026-11-30","median_list_price":"485000","median_new_listing_price":"497500","price_per_sqft":"327","market_action_index":"26","market_action_index_last_month":"28","market_label":"Slight Buyer's Advantage","inventory":"446","avg_days_on_market":"129","median_days_on_market":"70","pct_price_decreased":"26","pct_price_increased":"0","pct_relisted":"20"}],"long_run":{"avg":7.7,"since":"1971","through":"February 2026","source":"Freddie Mac PMMS weekly 30 year fixed average, April 1971 to February 2026, as reported by The Mortgage Reports"}};
+const DATA = {"as_of":"2026-12-06","rates":[{"week":"2025-11-13","rate_30yr":"6.24"},{"week":"2026-03-05","rate_30yr":"6.0"},{"week":"2026-03-19","rate_30yr":"6.22"},{"week":"2026-04-30","rate_30yr":"6.3"},{"week":"2026-05-07","rate_30yr":"6.37"},{"week":"2026-06-18","rate_30yr":"6.47"},{"week":"2026-06-25","rate_30yr":"6.49"},{"week":"2026-07-16","rate_30yr":"6.55"},{"week":"2026-09-03","rate_30yr":"6.71"},{"week":"2026-10-22","rate_30yr":"7.32"},{"week":"2026-10-29","rate_30yr":"7.24"},{"week":"2026-11-05","rate_30yr":"7.18"},{"week":"2026-11-12","rate_30yr":"7.11"},{"week":"2026-11-19","rate_30yr":"7.28"},{"week":"2026-11-25","rate_30yr":"7.21"},{"week":"2026-12-03","rate_30yr":"7.21"}],"altos":[{"city":"La Quinta","home_type":"Single family","report_date":"2026-11-30","median_list_price":"998000","median_new_listing_price":"1642000","price_per_sqft":"428","market_action_index":"28","market_action_index_last_month":"29","market_label":"Slight Buyer's Advantage","inventory":"373","avg_days_on_market":"113","median_days_on_market":"56","pct_price_decreased":"28","pct_price_increased":"1","pct_relisted":"16"},{"city":"Palm Desert","home_type":"Single family","report_date":"2026-11-30","median_list_price":"749000","median_new_listing_price":"699000","price_per_sqft":"352","market_action_index":"30","market_action_index_last_month":"32","market_label":"Slight Seller's Advantage","inventory":"370","avg_days_on_market":"115","median_days_on_market":"56","pct_price_decreased":"31","pct_price_increased":"1","pct_relisted":"15"},{"city":"Rancho Mirage","home_type":"Single family","report_date":"2026-11-30","median_list_price":"1345000","median_new_listing_price":"1399000","price_per_sqft":"474","market_action_index":"27","market_action_index_last_month":"27","market_label":"Slight Buyer's Advantage","inventory":"269","avg_days_on_market":"134","median_days_on_market":"63","pct_price_decreased":"24","pct_price_increased":"0","pct_relisted":"16"},{"city":"Palm Springs","home_type":"Single family","report_date":"2026-11-30","median_list_price":"1175000","median_new_listing_price":"841500","price_per_sqft":"561","market_action_index":"29","market_action_index_last_month":"30","market_label":"Slight Buyer's Advantage","inventory":"390","avg_days_on_market":"134","median_days_on_market":"70","pct_price_decreased":"30","pct_price_increased":"1","pct_relisted":"12"},{"city":"Cathedral City","home_type":"Single family","report_date":"2026-11-30","median_list_price":"599000","median_new_listing_price":"530000","price_per_sqft":"312","market_action_index":"30","market_action_index_last_month":"32","market_label":"Slight Seller's Advantage","inventory":"140","avg_days_on_market":"88","median_days_on_market":"49","pct_price_decreased":"36","pct_price_increased":"4","pct_relisted":"10"},{"city":"Indio","home_type":"Single family","report_date":"2026-11-30","median_list_price":"588944","median_new_listing_price":"557450","price_per_sqft":"306","market_action_index":"29","market_action_index_last_month":"30","market_label":"Slight Buyer's Advantage","inventory":"486","avg_days_on_market":"123","median_days_on_market":"70","pct_price_decreased":"27","pct_price_increased":"2","pct_relisted":"15"},{"city":"Coachella","home_type":"Single family","report_date":"2026-11-30","median_list_price":"565000","median_new_listing_price":"430000","price_per_sqft":"284","market_action_index":"35","market_action_index_last_month":"35","market_label":"Slight Seller's Advantage","inventory":"35","avg_days_on_market":"106","median_days_on_market":"56","pct_price_decreased":"31","pct_price_increased":"0","pct_relisted":"3"},{"city":"Desert Hot Springs","home_type":"Single family","report_date":"2026-11-30","median_list_price":"439500","median_new_listing_price":"425000","price_per_sqft":"247","market_action_index":"30","market_action_index_last_month":"30","market_label":"Slight Seller's Advantage","inventory":"198","avg_days_on_market":"141","median_days_on_market":"77","pct_price_decreased":"38","pct_price_increased":"1","pct_relisted":"11"},{"city":"Indio","home_type":"Condo","report_date":"2026-11-30","median_list_price":"294400","median_new_listing_price":"274450","price_per_sqft":"275","market_action_index":"29","market_action_index_last_month":"33","market_label":"Slight Buyer's Advantage","inventory":"48","avg_days_on_market":"134","median_days_on_market":"77","pct_price_decreased":"35","pct_price_increased":"0","pct_relisted":"17"},{"city":"La Quinta","home_type":"Condo","report_date":"2026-11-30","median_list_price":"696500","median_new_listing_price":"812000","price_per_sqft":"375","market_action_index":"28","market_action_index_last_month":"29","market_label":"Slight Buyer's Advantage","inventory":"96","avg_days_on_market":"116","median_days_on_market":"67","pct_price_decreased":"28","pct_price_increased":"0","pct_relisted":"18"},{"city":"Rancho Mirage","home_type":"Condo","report_date":"2026-11-30","median_list_price":"564820","median_new_listing_price":"575000","price_per_sqft":"318","market_action_index":"26","market_action_index_last_month":"27","market_label":"Slight Buyer's Advantage","inventory":"159","avg_days_on_market":"127","median_days_on_market":"77","pct_price_decreased":"17","pct_price_increased":"1","pct_relisted":"13"},{"city":"Palm Desert","home_type":"Condo","report_date":"2026-11-30","median_list_price":"485000","median_new_listing_price":"497500","price_per_sqft":"327","market_action_index":"26","market_action_index_last_month":"28","market_label":"Slight Buyer's Advantage","inventory":"446","avg_days_on_market":"129","median_days_on_market":"70","pct_price_decreased":"26","pct_price_increased":"0","pct_relisted":"20"},{"city":"Cathedral City","home_type":"Condo","report_date":"2026-11-30","median_list_price":"307450","median_new_listing_price":"330000","price_per_sqft":"258","market_action_index":"26","market_action_index_last_month":"27","market_label":"Slight Buyer's Advantage","inventory":"88","avg_days_on_market":"128","median_days_on_market":"70","pct_price_decreased":"22","pct_price_increased":"1","pct_relisted":"19"},{"city":"Palm Springs","home_type":"Condo","report_date":"2026-11-30","median_list_price":"429000","median_new_listing_price":"439990","price_per_sqft":"357","market_action_index":"28","market_action_index_last_month":"29","market_label":"Slight Buyer's Advantage","inventory":"371","avg_days_on_market":"123","median_days_on_market":"77","pct_price_decreased":"31","pct_price_increased":"0","pct_relisted":"11"},{"city":"Desert Hot Springs","home_type":"Condo","report_date":"2026-11-30","median_list_price":"95000","median_new_listing_price":"439000","price_per_sqft":"159","market_action_index":"28","market_action_index_last_month":"32","market_label":"Slight Buyer's Advantage","inventory":"15","avg_days_on_market":"154","median_days_on_market":"98","pct_price_decreased":"60","pct_price_increased":"0","pct_relisted":"7"}],"valley_median":{"month":"2026-10","median_price":"609000"},"long_run":{"avg":7.7,"since":"1971","through":"February 2026","source":"Freddie Mac PMMS weekly 30 year fixed average, April 1971 to February 2026, as reported by The Mortgage Reports"}};
 const $ = (id) => document.getElementById(id);
 const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
 const pct = (v, d) => (+v).toFixed(d === undefined ? 2 : d) + '%';
 const fdate = (s) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const fshort = (s) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const fmonth = (s) => new Date(s + '-15T12:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const rates = DATA.rates.map((r) => ({ week: r.week, rate: +r.rate_30yr })).filter((r) => r.week && r.rate).sort((a, b) => (a.week < b.week ? -1 : 1));
 const latest = rates[rates.length - 1];
 const yearAgo = (() => { const t = new Date(latest.week + 'T12:00:00Z'); t.setUTCFullYear(t.getUTCFullYear() - 1); const tgt = t.toISOString().slice(0, 10); let best = rates[0]; rates.forEach((r) => { if (Math.abs(new Date(r.week) - new Date(tgt)) < Math.abs(new Date(best.week) - new Date(tgt))) best = r; }); return best; })();
 const low = rates.reduce((a, b) => (b.rate < a.rate ? b : a));
 const LR = DATA.long_run || null;
-const CITY = { 'la-quinta': 'La Quinta', 'palm-desert': 'Palm Desert' };
+const VM = DATA.valley_median || null;
 const TYPE = { home: 'Single family', condo: 'Condo' };
+const CITY = {}; DATA.altos.forEach((r) => { CITY[slug(r.city)] = r.city; });
+const CITY_KEYS = Object.keys(CITY).sort((a, b) => (CITY[a] < CITY[b] ? -1 : 1));
 const DOWNS = [3.5, 5, 10, 15, 20, 25, 30, 100];
 const downLabel = (v) => (v >= 100 ? 'Cash' : pct(v, v % 1 ? 1 : 0));
+function altosRow(city, type) { return DATA.altos.find((r) => slug(r.city) === city && r.home_type === TYPE[type]) || null; }
 
-function altosRow(city, type) { return DATA.altos.find((r) => r.city === CITY[city] && r.home_type === TYPE[type]) || null; }
-
-// state from link
-const S = { price: null, down: 20, city: 'la-quinta', type: 'home', hoa: null, rate: null, tax: 1.25, ins: null, forName: '' };
+// state from link: #for=Name&price=750000&min=700000&max=800000&area=La Quinta&cities=la-quinta,indio&type=home&down=20
+const S = { price: null, down: 20, type: 'home', hoa: null, rate: null, tax: 1.25, ins: null, forName: '', area: '', mine: [], lev: 'all', min: null, max: null, priceFromLink: false };
 (function readHash() {
   const h = new URLSearchParams(location.hash.replace(/^#/, ''));
   const n = (k) => { const v = parseFloat(String(h.get(k) || '').replace(/[$,%\s]/g, '')); return Number.isFinite(v) ? v : null; };
-  if (h.get('city') && CITY[h.get('city')]) S.city = h.get('city');
+  const clampP = (p) => Math.min(3000000, Math.max(200000, Math.round(p / 1000) * 1000));
   if (h.get('type') && TYPE[h.get('type')]) S.type = h.get('type');
-  const p = n('price'); if (p) S.price = Math.min(3000000, Math.max(200000, Math.round(p / 5000) * 5000));
+  const lo = n('min'), hi = n('max'); if (lo && hi && hi >= lo) { S.min = lo; S.max = hi; }
+  const p = n('price'); if (p) { S.price = clampP(p); S.priceFromLink = true; } else if (S.min) { S.price = clampP((S.min + S.max) / 2); S.priceFromLink = true; }
   const d = /^cash$/i.test(h.get('down') || '') ? 100 : n('down'); if (d !== null && d >= 0 && d <= 100) S.down = d;
   const hoa = n('hoa'); if (hoa !== null && hoa >= 0) S.hoa = hoa;
   const rt = n('rate'); if (rt && rt > 0 && rt < 20) S.rate = rt;
-  const fr = (h.get('for') || '').replace(/[^A-Za-z0-9 .,'&-]/g, '').slice(0, 60); if (fr) S.forName = fr;
+  const clean = (v, len) => String(v || '').replace(/[^A-Za-z0-9 .,'&-]/g, '').slice(0, len).trim();
+  S.forName = clean(h.get('for'), 60);
+  S.area = clean(h.get('area'), 60);
+  S.mine = String(h.get('cities') || '').split(',').map((c) => slug(c)).filter((c) => CITY[c]);
+  if (S.mine.length) S.lev = S.mine[0];
+  if (!S.area && S.mine.length) S.area = S.mine.map((c) => CITY[c]).join(' and ');
 })();
-if (!S.price) { const a = altosRow(S.city, S.type); S.price = a ? Math.round(+a.median_list_price / 5000) * 5000 : 750000; }
+const AREA = S.area || 'the Coachella Valley';
+if (!S.price) S.price = VM ? Math.round(+VM.median_price / 1000) * 1000 : 610000;
 if (S.hoa === null) S.hoa = S.type === 'condo' ? 450 : 0;
 if (S.rate === null) S.rate = latest.rate;
 if (S.ins === null) S.ins = Math.round(S.price * 0.0035 / 50) * 50;
-let insTouched = false;
+let insTouched = false, priceTouched = false;
 
 function writeHash() {
   const p = new URLSearchParams();
-  p.set('price', S.price); p.set('down', S.down); p.set('city', S.city); p.set('type', S.type);
-  if (S.hoa) p.set('hoa', S.hoa);
   if (S.forName) p.set('for', S.forName);
+  p.set('price', S.price);
+  if (S.min) { p.set('min', S.min); p.set('max', S.max); }
+  if (S.area) p.set('area', S.area);
+  if (S.mine.length) p.set('cities', S.mine.join(','));
+  p.set('type', S.type); p.set('down', S.down);
+  if (S.hoa) p.set('hoa', S.hoa);
   try { history.replaceState(null, '', '#' + p.toString()); } catch (e) {}
 }
 
@@ -253,7 +282,7 @@ function parts() {
 
 function seg(el, values, label, current, onPick) {
   el.replaceChildren();
-  values.forEach((v) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label(v); b.setAttribute('aria-pressed', String(v === current)); b.addEventListener('click', () => onPick(v)); el.appendChild(b); });
+  values.forEach((v) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v; b.textContent = label(v); b.setAttribute('aria-pressed', String(v === current)); b.addEventListener('click', () => onPick(v)); el.appendChild(b); });
 }
 function setPressed(el, v) { el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v))); }
 
@@ -266,9 +295,14 @@ function renderCalc() {
   const items = [['Principal and interest', x.p, 'var(--c0)'], ['Property tax', x.tax, 'var(--c1)'], ['Home insurance', x.ins, 'var(--c2)'], ['HOA dues', x.hoa, 'var(--c3)'], ['Mortgage insurance', x.mi, 'var(--c4)']].filter((i) => i[1] > 0.5);
   $('stack').replaceChildren(...items.map((i) => { const d = document.createElement('div'); d.style.width = (i[1] / x.total * 100) + '%'; d.style.background = i[2]; return d; }));
   $('legend').replaceChildren(...items.map((i) => { const r = document.createElement('div'); r.className = 'li'; const a = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = i[2]; a.append(sw, document.createTextNode(i[0])); const b = document.createElement('span'); b.textContent = money(i[1]); r.append(a, b); return r; }));
-  $('cash').innerHTML = '';
-  $('cash').append(document.createTextNode('Cash to close: about '), Object.assign(document.createElement('b'), { textContent: money(x.down + x.closing) }), document.createTextNode(x.cash ? '. That is the price plus estimated escrow and closing costs of ' + money(x.closing) + ' (3% for a cash purchase).' : '. That is your ' + money(x.down) + ' down payment plus estimated escrow and closing costs of ' + money(x.closing) + ' (6% of the price with a loan).'));
-  $('lede').textContent = (x.cash ? 'A ' : 'At this week’s ' + pct(latest.rate) + ' average rate, a ') + money(S.price) + ' ' + (S.type === 'condo' ? 'condo' : 'home') + ' in ' + CITY[S.city] + (x.cash ? ' bought with cash runs about ' + money(x.total) + ' a month for ' + (S.hoa ? 'taxes, insurance and HOA.' : 'taxes and insurance.') : ' with ' + pct(S.down, S.down % 1 ? 1 : 0) + ' down runs about ' + money(x.total) + ' a month with taxes, insurance' + (S.hoa ? ', HOA' : '') + ' and everything in.') + ' These are estimated averages, not final costs.';
+  $('cash').replaceChildren(document.createTextNode('Cash to close: about '), Object.assign(document.createElement('b'), { textContent: money(x.down + x.closing) }), document.createTextNode(x.cash ? '. That is the price plus estimated escrow and closing costs of ' + money(x.closing) + ' (3% for a cash purchase).' : '. That is your ' + money(x.down) + ' down payment plus estimated escrow and closing costs of ' + money(x.closing) + ' (6% of the price with a loan).'));
+  $('lede').textContent = (x.cash ? 'A ' : 'At this week’s ' + pct(latest.rate) + ' average rate, a ') + money(S.price) + ' ' + (S.type === 'condo' ? 'condo' : 'home') + ' in ' + AREA + (x.cash ? ' bought with cash runs about ' + money(x.total) + ' a month for ' + (S.hoa ? 'taxes, insurance and HOA.' : 'taxes and insurance.') : ' with ' + pct(S.down, S.down % 1 ? 1 : 0) + ' down runs about ' + money(x.total) + ' a month with taxes, insurance' + (S.hoa ? ', HOA' : '') + ' and everything in.') + ' These are estimated averages, not final costs.';
+  let st = '';
+  if (!priceTouched) {
+    if (S.priceFromLink) st = S.min ? 'Starts in the middle of your price range.' : 'Starts at the price we talked about.';
+    else if (VM) st = 'Starts at the Coachella Valley median sale price for single family homes, ' + money(+VM.median_price) + ' in ' + fmonth(VM.month) + '.';
+  }
+  $('start').textContent = st;
   renderCompare(x);
 }
 
@@ -328,28 +362,60 @@ function renderChart() {
 }
 
 function renderLeverage() {
-  const a = altosRow(S.city, S.type); const typeWord = S.type === 'condo' ? 'condos' : 'single family homes';
-  if (!a) { $('lev').textContent = 'No Altos report for this city and home type yet.'; return; }
-  $('lev-sub').textContent = CITY[S.city] + ' ' + typeWord + ' on the market now, from the Altos Research report for the week of ' + fdate(a.report_date) + '.';
-  const tiles = [
-    ['Listings with a price cut', pct(a.pct_price_decreased, 0), 'Share of current listings that reduced their price'],
-    ['Median days on market', a.median_days_on_market, 'For homes listed now'],
-    ['Homes for sale', (+a.inventory).toLocaleString('en-US'), 'Current inventory'],
-    ['Median list price', money(+a.median_list_price), money(+a.price_per_sqft) + ' per square foot'],
-  ];
-  $('lev').replaceChildren(...tiles.map((t) => { const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = '<div class="tl"></div><div class="tv"></div><div class="tn"></div>'; d.children[0].textContent = t[0]; d.children[1].textContent = t[1]; d.children[2].textContent = t[2]; return d; }));
-  const mai = +a.market_action_index; const pos = Math.max(0, Math.min(100, (mai - 15) / 30 * 100));
-  $('gdot').style.left = pos + '%';
-  const cuts = +a.pct_price_decreased, dom = +a.median_days_on_market;
-  let read = CITY[S.city] + ' ' + typeWord + ' score ' + mai + ', ' + String(a.market_label || '').replace(/'/g, '’').toLowerCase() + '. ';
-  if (mai < 30) read += 'About ' + Math.round(cuts) + ' in 100 listings have already cut their price, and the typical home has sat ' + dom + ' days. Sellers here expect to negotiate. Asking for a credit or a lower price is reasonable on the right home.';
-  else read += 'About ' + Math.round(cuts) + ' in 100 listings have cut their price, and the typical home has sat ' + dom + ' days. Well priced homes still move, so the room to negotiate depends on the home. Homes that have sat longest give you the most room.';
-  $('read').textContent = read;
-  $('both-label').textContent = 'La Quinta and Palm Desert ' + typeWord + ' side by side';
-  const rows = ['la-quinta', 'palm-desert'].map((c) => ({ c, r: altosRow(c, S.type) })).filter((x) => x.r);
+  const typeWord = S.type === 'condo' ? 'condos' : 'single family homes';
+  const all = CITY_KEYS.map((c) => ({ c, r: altosRow(c, S.type) })).filter((x) => x.r);
+  const reportDate = (all[0] && all[0].r.report_date) || latest.week;
+  seg($('lev-cities'), ['all'].concat(CITY_KEYS), (v) => (v === 'all' ? 'All cities' : CITY[v]), S.lev, (v) => { S.lev = v; renderLeverage(); });
+  const a = S.lev === 'all' ? null : altosRow(S.lev, S.type);
+  let tiles, mai, read;
+  if (S.lev !== 'all' && !a) {
+    $('lev-sub').textContent = 'Altos does not publish a ' + (S.type === 'condo' ? 'condo' : 'single family') + ' report for ' + CITY[S.lev] + '. Pick another city or home type.';
+    $('lev').replaceChildren(); $('gdot').style.left = '50%'; $('read').textContent = '';
+  } else {
+    if (a) {
+      $('lev-sub').textContent = CITY[S.lev] + ' ' + typeWord + ' on the market now, from the Altos Research report for the week of ' + fdate(a.report_date) + '.';
+      tiles = [
+        ['Listings with a price cut', pct(a.pct_price_decreased, 0), 'Share of current listings that reduced their price'],
+        ['Median days on market', a.median_days_on_market, 'For homes listed now'],
+        ['Homes for sale', (+a.inventory).toLocaleString('en-US'), 'Current inventory'],
+        ['Median list price', money(+a.median_list_price), money(+a.price_per_sqft) + ' per square foot'],
+      ];
+      mai = +a.market_action_index;
+      const cuts = +a.pct_price_decreased, dom = +a.median_days_on_market;
+      read = CITY[S.lev] + ' ' + typeWord + ' score ' + mai + ', ' + String(a.market_label || '').replace(/'/g, '’').toLowerCase() + '. ';
+      if (mai < 30) read += 'About ' + Math.round(cuts) + ' in 100 listings have already cut their price, and the typical home has sat ' + dom + ' days. Sellers here expect to negotiate. Asking for a credit or a lower price is reasonable on the right home.';
+      else read += 'About ' + Math.round(cuts) + ' in 100 listings have cut their price, and the typical home has sat ' + dom + ' days. Well priced homes still move, so the room to negotiate depends on the home. Homes that have sat longest give you the most room.';
+    } else {
+      const inv = all.reduce((t, x) => t + +x.r.inventory, 0);
+      const w = (k) => all.reduce((t, x) => t + +x.r[k] * +x.r.inventory, 0) / Math.max(1, inv);
+      const doms = all.map((x) => +x.r.median_days_on_market);
+      const buyers = all.filter((x) => +x.r.market_action_index < 30);
+      const minMai = Math.min(...all.map((x) => +x.r.market_action_index));
+      const best = all.filter((x) => +x.r.market_action_index === minMai).map((x) => CITY[x.c]);
+      $('lev-sub').textContent = typeWord.charAt(0).toUpperCase() + typeWord.slice(1) + ' on the market now in ' + all.length + ' Coachella Valley cities, from Altos Research reports for the week of ' + fdate(reportDate) + '.';
+      tiles = [
+        ['Listings with a price cut', pct(w('pct_price_decreased'), 0), 'Across all ' + all.length + ' cities'],
+        ['Median days on market', Math.min(...doms) + ' to ' + Math.max(...doms), 'Range from city to city'],
+        ['Homes for sale', inv.toLocaleString('en-US'), 'All ' + all.length + ' cities added up'],
+        ['Cities leaning to buyers', buyers.length + ' of ' + all.length, 'Market Action Index below 30'],
+      ];
+      mai = Math.round(w('market_action_index'));
+      read = 'Across the valley, about ' + Math.round(w('pct_price_decreased')) + ' in 100 ' + typeWord + ' for sale have cut their price, and ' + buyers.length + ' of ' + all.length + ' cities lean toward buyers. The most room right now is in ' + (best.length > 1 ? best.slice(0, -1).join(', ') + ' and ' + best[best.length - 1] : best[0]) + '. Tap a city to see its numbers.';
+    }
+    $('lev').replaceChildren(...tiles.map((t) => { const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = '<div class="tl"></div><div class="tv"></div><div class="tn"></div>'; d.children[0].textContent = t[0]; d.children[1].textContent = t[1]; d.children[2].textContent = t[2]; return d; }));
+    $('gdot').style.left = Math.max(0, Math.min(100, (mai - 15) / 30 * 100)) + '%';
+    $('read').textContent = read;
+  }
+  $('both-label').textContent = 'Every city side by side, ' + typeWord;
+  const sorted = all.slice().sort((x, y) => (+x.r.market_action_index - +y.r.market_action_index) || (+y.r.pct_price_decreased - +x.r.pct_price_decreased));
   const tb = $('both'); tb.innerHTML = '<thead><tr><th class="l">City</th><th>Median list price</th><th>Price cuts</th><th>Days on market</th><th>Homes for sale</th><th>Market Action Index</th></tr></thead>';
   const body = document.createElement('tbody');
-  rows.forEach(({ c, r }) => { const tr = document.createElement('tr'); if (c === S.city) tr.className = 'sel'; [CITY[c], money(+r.median_list_price), pct(r.pct_price_decreased, 0), r.median_days_on_market, (+r.inventory).toLocaleString('en-US'), r.market_action_index + ' · ' + r.market_label].forEach((v, i) => { const td = document.createElement('td'); if (!i) td.className = 'l'; td.textContent = v; tr.appendChild(td); }); body.appendChild(tr); });
+  sorted.forEach(({ c, r }) => {
+    const tr = document.createElement('tr'); if (c === S.lev) tr.className = 'sel';
+    tr.addEventListener('click', () => { S.lev = c; renderLeverage(); $('leverage').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    [CITY[c], money(+r.median_list_price), pct(r.pct_price_decreased, 0), r.median_days_on_market, (+r.inventory).toLocaleString('en-US'), r.market_action_index + ' · ' + r.market_label].forEach((v, i) => { const td = document.createElement('td'); if (!i) { td.className = 'l'; td.textContent = v; if (S.mine.indexOf(c) > -1) { const m = document.createElement('span'); m.className = 'mine'; m.textContent = 'Your search'; td.appendChild(m); } } else td.textContent = v; tr.appendChild(td); });
+    body.appendChild(tr);
+  });
   tb.appendChild(body);
 }
 
@@ -357,20 +423,23 @@ function renderAll() { renderCalc(); renderLeverage(); writeHash(); }
 
 // wire up
 $('price').value = S.price; $('rate').value = S.rate; $('hoa').value = S.hoa; $('tax').value = S.tax; $('ins').value = S.ins;
-if (S.forName) { $('for').hidden = false; $('for').textContent = 'Prepared for ' + S.forName; }
+if (S.forName) { $('for').hidden = false; $('for').textContent = 'Prepared for ' + S.forName + (S.area ? ' · ' + S.area : ''); }
+if (S.min) { $('range').hidden = false; $('range').textContent = 'Your price range: ' + money(S.min) + ' to ' + money(S.max); }
 const downList = DOWNS.indexOf(S.down) < 0 ? DOWNS.concat([S.down]).sort((a, b) => a - b) : DOWNS;
 function drawDowns() { seg($('downs'), downList, downLabel, S.down, (v) => { S.down = v; drawDowns(); renderAll(); }); }
 drawDowns();
-setPressed($('cities'), S.city); setPressed($('types'), S.type);
-$('cities').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.city = b.dataset.v; setPressed($('cities'), S.city); renderAll(); });
-$('types').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const was = S.type; S.type = b.dataset.v; setPressed($('types'), S.type); if (was !== S.type && ((S.type === 'condo' && S.hoa === 0) || (S.type === 'home' && S.hoa === 450))) { S.hoa = S.type === 'condo' ? 450 : 0; $('hoa').value = S.hoa; } renderAll(); });
-$('price').addEventListener('input', () => { S.price = +$('price').value; if (!insTouched) { S.ins = Math.round(S.price * 0.0035 / 50) * 50; $('ins').value = S.ins; } renderAll(); });
+const typeSegs = document.querySelectorAll('.types');
+typeSegs.forEach((el) => setPressed(el, S.type));
+typeSegs.forEach((el) => el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const was = S.type; S.type = b.dataset.v; typeSegs.forEach((x) => setPressed(x, S.type)); if (was !== S.type && ((S.type === 'condo' && S.hoa === 0) || (S.type === 'home' && S.hoa === 450))) { S.hoa = S.type === 'condo' ? 450 : 0; $('hoa').value = S.hoa; } renderAll(); }));
+$('price').addEventListener('input', () => { S.price = +$('price').value; priceTouched = true; if (!insTouched) { S.ins = Math.round(S.price * 0.0035 / 50) * 50; $('ins').value = S.ins; } renderAll(); });
 const numIn = (id, key, min, max) => $(id).addEventListener('input', () => { const v = parseFloat($(id).value); if (Number.isFinite(v) && v >= min && v <= max) { S[key] = v; if (id === 'ins') insTouched = true; renderAll(); } });
 numIn('rate', 'rate', 0.5, 20); numIn('hoa', 'hoa', 0, 10000); numIn('tax', 'tax', 0, 5); numIn('ins', 'ins', 0, 100000);
 
 $('meta').textContent = 'Rate: Freddie Mac weekly average, ' + fdate(latest.week) + '. Market numbers: Altos Research, week of ' + fdate((DATA.altos[0] || {}).report_date || latest.week) + '. Updated ' + fdate(DATA.as_of) + '.';
 $('lr-note').textContent = LR ? 'Freddie Mac’s 30 year rate has averaged about ' + pct(+LR.avg) + ' since ' + LR.since + ' (through ' + LR.through + ').' : '';
-$('foot-dates').textContent = 'Rates from Freddie Mac’s Primary Mortgage Market Survey. Market data from Altos Research. Updated ' + fdate(DATA.as_of) + '.';
+$('start-note').textContent = (VM ? 'The price starts at the Coachella Valley median sale price for single family homes, ' + money(+VM.median_price) + ' in ' + fmonth(VM.month) + ', from the monthly CDAR and CRMLS market report by REsource Analytix. That report covers the month before, so it runs one month behind. ' : '') + 'If I sent you this page with your price range, it starts there instead.';
+$('foot-dates').textContent = 'Rates from Freddie Mac’s Primary Mortgage Market Survey. Market data from Altos Research. Median sale price from CDAR and CRMLS monthly market reports by REsource Analytix. Updated ' + fdate(DATA.as_of) + '.';
+$('mls-notice').textContent = 'Based on information from the California Desert Association of REALTORS® (CDAR), California Regional Multiple Listing Service, Inc. (CRMLS) and REsource Analytix as of ' + fdate(DATA.as_of) + ' and/or other sources. All data, including all measurements and calculations of area, is obtained from various sources and has not been, and will not be, verified by broker or MLS. All information should be independently reviewed and verified for accuracy. Properties may or may not be listed by the office/agent presenting the information.';
 renderAll(); renderChart();
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderChart, 150); });
 </script>
